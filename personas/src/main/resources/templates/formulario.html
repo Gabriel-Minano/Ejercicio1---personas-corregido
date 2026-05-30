@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang='en' xmlns:th="https://www.thymeleaf.org/">
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Formulario</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        h2 {
+            background-color: darkgrey;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-sm">
+        <h2 th:text="${persona.id == null ? 'Formulario de registro' : 'Formulario de edición'}" class="mb-3 mt-3 text-center"></h2>
+        <form th:action="@{/guardar}" th:object="${persona}" method="post">
+            <input th:field="*{id}" hidden>
+            <div class="mb-3">
+                <label class="form-label">Nombre</label>
+                <input th:field="*{nombre}" type="text" class="form-control" id="nombre" maxlength="100" required>
+                <div class="form-text">Ingrese su nombre completo.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input th:field="*{telefono}" type="text" class="form-control" id="telefono" minlength="9" required>
+                <div class="form-text">Ingrese su teléfono</div>
+            </div>
+            <button type="submit" class="btn btn-success">Guardar</button>
+        </form>
+    </div>
+</body>
+
+</html>
